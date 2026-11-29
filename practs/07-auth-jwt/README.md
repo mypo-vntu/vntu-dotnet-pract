@@ -133,7 +133,7 @@ Payload токена читача з цієї роботи:
 
 #### Middleware автентифікації JwtBearer
 
-Перевірку токена виконує схема автентифікації **JwtBearer** з NuGet-пакета `Microsoft.AspNetCore.Authentication.JwtBearer` (версії 10.0.x, як і .NET). Для неї задають `TokenValidationParameters` — що саме перевіряти: видавця, отримувача, ключ підпису. Термін дії перевіряється завжди, з допуском 5 хвилин на розбіжність годинників.
+Перевірку токена виконує схема автентифікації **JwtBearer** з NuGet-пакета `Microsoft.AspNetCore.Authentication.JwtBearer` (останньої версії 10.0.x: версія 11.x призначена для .NET 11 і на проєкт .NET 10 не встановиться). Для неї задають `TokenValidationParameters` — що саме перевіряти: видавця, отримувача, ключ підпису. Термін дії перевіряється завжди, з допуском 5 хвилин на розбіжність годинників.
 
 Типово схема перейменовує короткі назви клеймів на довгі (`role` → `http://schemas.microsoft.com/ws/2008/06/identity/claims/role`). У цій роботі перейменування вимкнено (`MapInboundClaims = false`), щоб у коді й на jwt.io клейми називалися однаково. Тоді схемі треба сказати, у якому клеймі роль: `RoleClaimType = "role"`.
 
@@ -1086,7 +1086,7 @@ public class LoansController : ControllerBase
 
 **Етап 1. Вхід і токен**
 
-1. Встановити в API-проєкт NuGet-пакет `Microsoft.AspNetCore.Authentication.JwtBearer` (версії 10.0.x). Додати секцію `Jwt` в `appsettings.json`, ключ — у User Secrets (приклад №1).
+1. Встановити в API-проєкт NuGet-пакет `Microsoft.AspNetCore.Authentication.JwtBearer`, вибравши у списку версій останню `10.0.x`, а не `11.x`. Додати секцію `Jwt` в `appsettings.json`, ключ — у User Secrets (приклад №1).
 2. Створити папку `Auth` з `JwtOptions`, `AppClaims`, `ClaimsPrincipalExtensions` і `TokenService` (приклади №1 і №2).
 3. Доповнити `Program.cs`: параметри JWT, `PasswordHasher`, `AddAuthentication`/`AddJwtBearer`, `UseAuthentication`/`UseAuthorization` (приклад №5, без політик). Запустити проєкт: якщо ключ не налаштовано, застосунок зупиниться з повідомленням.
 4. Створити `AuthController` і `MeController` (приклад №3). Увійти в Scalar як `customer@example.com`, скопіювати токен і розібрати його payload на jwt.io.
