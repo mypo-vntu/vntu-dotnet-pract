@@ -266,6 +266,36 @@ app.UseExceptionHandler();
 
 [learn.microsoft.com/aspnet/core/fundamentals/error-handling-api](https://learn.microsoft.com/aspnet/core/fundamentals/error-handling-api)
 
+### NuGet-пакети
+
+**NuGet** — менеджер пакетів .NET. **Пакет** — готова бібліотека, опублікована на [nuget.org](https://www.nuget.org): Scalar, EF Core, бібліотеки для JWT і тестування з наступних робіт. Пакет підключається до конкретного проєкту, а не до всього рішення. Після встановлення в файлі проєкту (`.csproj`) з'являється рядок `PackageReference` з назвою й версією пакета. Так, наприклад, виглядає файл проєкту з kit:
+
+```xml
+<ItemGroup>
+  <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+</ItemGroup>
+```
+
+Сам код пакета в репозиторій не потрапляє. Під час збірки IDE **відновлює (restore)** пакети: завантажує версії, вказані в `.csproj`, у локальний кеш на комп'ютері. Тому після клонування репозиторію на іншому комп'ютері досить зібрати проєкт.
+
+**Як встановити пакет:**
+
+- **Visual Studio** — правою кнопкою на API-проєкті в **Solution Explorer** → **Manage NuGet Packages…** → вкладка **Browse** → у пошуку ввести назву пакета → вибрати пакет у списку → **Install**. На вкладці **Installed** видно вже встановлені пакети, на **Updates** — доступні оновлення.
+- **Rider** — правою кнопкою на API-проєкті → **Manage NuGet Packages** (відкриється вкладка **NuGet** внизу вікна) → ввести назву в пошуку → вибрати пакет → кнопка встановлення навпроти потрібного проєкту.
+- **VS Code (C# Dev Kit)** — **Ctrl+Shift+P** → команда **NuGet: Add NuGet Package** → ввести назву → вибрати пакет і версію.
+- **Термінал** (будь-яка IDE) — у папці API-проєкту виконати `dotnet add package Scalar.AspNetCore`.
+
+**На що звернути увагу:**
+
+- **Правильний проєкт.** Пакет `Scalar.AspNetCore` потрібен API-проєкту. Встановлений у `*.DAL`, він у `Program.cs` недоступний.
+- **Автор і назва.** Перед встановленням варто перевірити, що автор пакета — розробник бібліотеки (для `Microsoft.*` — Microsoft), а назва збігається до літери: на nuget.org трапляються пакети зі схожими назвами.
+- **Версія.** Типово пропонується остання стабільна версія, її й варто брати. Позначку **Include prerelease** вмикати не потрібно. Пакети `Microsoft.*` випускаються разом із .NET, тому для .NET 10 їхні версії починаються з `10.`.
+- **Транзитивні пакети.** Пакети підтягуються разом із посиланням на проєкт: API-проєкт посилається на `*.DAL`, а `*.DAL` — на EF Core, тому EF Core доступний в API-проєкті без окремого встановлення. Встановлювати EF Core в API-проєкт ще раз не треба. Якщо все ж знадобиться ще один пакет EF Core, його версія має збігатися з версією в kit, інакше збірка видасть попередження про конфлікт версій (`NU1605`).
+
+У наступних роботах нові бібліотеки (JWT у ПР №7, MediatR і бібліотеки для тестів у ПР №8) встановлюються так само.
+
+[learn.microsoft.com/nuget/quickstart/install-and-use-a-package-in-visual-studio](https://learn.microsoft.com/nuget/quickstart/install-and-use-a-package-in-visual-studio) · [learn.microsoft.com/nuget/consume-packages/install-use-packages-dotnet-cli](https://learn.microsoft.com/nuget/consume-packages/install-use-packages-dotnet-cli)
+
 ### OpenAPI і Scalar
 
 **OpenAPI** — стандартний машиночитаний опис API: які є ендпоінти, які параметри вони приймають і що повертають. У .NET 10 опис генерує вбудований пакет `Microsoft.AspNetCore.OpenApi` (`AddOpenApi` + `MapOpenApi`), і шаблон проєкту вже містить ці виклики. Опис доступний за адресою `/openapi/v1.json`.
@@ -277,6 +307,7 @@ app.UseExceptionHandler();
 ### Типові помилки
 
 - **`no such table: ...`** — застосунок не знайшов `app.db` і SQLite створив новий порожній файл. Відносний шлях `Data Source=app.db` відраховується від папки API-проєкту: файл має лежати поруч із `Program.cs`.
+- **`The type or namespace name 'Scalar' could not be found`** — пакет не встановлено в API-проєкт (наприклад, його встановили в `*.DAL`) або бракує `using Scalar.AspNetCore;` на початку `Program.cs`.
 - **Пропущений `await`** — метод повертає `Task` замість даних або завершується раніше, ніж збережено зміни. Компілятор попереджає про це (CS4014), попередження не можна ігнорувати.
 - **Повернення сутності замість DTO** — помилка циклічного посилання під час серіалізації або зайві дані у відповіді.
 - **`return Ok()` після створення** — для `POST` очікується `201` із заголовком `Location`, тобто `CreatedAtAction`.
@@ -589,7 +620,7 @@ public class BooksController : ControllerBase
 ## Порядок виконання
 
 1. Створити рішення і проєкт ASP.NET Core Web API (.NET 10): у Visual Studio — шаблон **ASP.NET Core Web API** з позначками **Use controllers** і **Enable OpenAPI support**, у Rider — шаблон **ASP.NET Core Web API** з типом **Controllers**. Видалити згенерований приклад `WeatherForecast`. Переписати `Program.cs` у вигляді класу `Program` з методом `Main`.
-2. Встановити NuGet-пакет `Scalar.AspNetCore`, підключити `MapScalarApiReference`, запустити проєкт і відкрити `/scalar`.
+2. Встановити в API-проєкт NuGet-пакет `Scalar.AspNetCore` (розділ «NuGet-пакети»), підключити `MapScalarApiReference`, запустити проєкт і відкрити `/scalar`.
 3. Завантажити data kit свого варіанта (посилання у варіанті), додати проєкт `*.DAL` у рішення (**Add → Existing Project**) і посилання на нього з API-проєкту (**Add → Project Reference**). Скопіювати `app.db` у папку API-проєкту.
 4. Додати рядок підключення в `appsettings.json` і зареєструвати `AppDbContext` (приклад коду №1). Відкрити `app.db` у DB Browser for SQLite і переглянути таблиці групи й елемента свого варіанта.
 5. Підключити `AddProblemDetails` і `UseExceptionHandler` (приклад коду №1).

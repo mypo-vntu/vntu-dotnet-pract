@@ -22,8 +22,8 @@
 
 | № | Тема | Посилання |
 |---|---|---|
-| 5 | **(WIP)** Основи ASP.NET Core, EF Core та SQLite: перший CRUD Web API | [05-aspnetcore-efcore-sqlite-crud](./05-aspnetcore-efcore-sqlite-crud) |
-| 6 | **(WIP)** Проєктування та розробка REST API | [06-rest-api](./06-rest-api) |
+| 5 | Основи ASP.NET Core та EF Core | [05-aspnetcore-efcore-sqlite-crud](./05-aspnetcore-efcore-sqlite-crud) |
+| 6 | REST API: операції, валідація та обробка помилок | [06-rest-api](./06-rest-api) |
 | 7 | **(WIP)** Автентифікація та авторизація (JWT) | [07-auth-jwt](./07-auth-jwt) |
 | 8 | **(WIP)** Архітектурні патерни та тестування | [08-architecture-testing](./08-architecture-testing) |
 

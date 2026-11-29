@@ -55,7 +55,7 @@ public class AppDbContext : DbContext
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
-        // Клієнти й наряди
+        // Клієнти й замовлення на ремонт
         modelBuilder.Entity<Client>(e =>
         {
             e.Property(x => x.FullName).HasMaxLength(100);

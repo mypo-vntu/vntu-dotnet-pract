@@ -1,6 +1,6 @@
 namespace CarService.DAL.Entities;
 
-/// <summary>Наряд-замовлення на ремонт одного авто.</summary>
+/// <summary>Замовлення на ремонт одного авто.</summary>
 public class WorkOrder
 {
     public int Id { get; set; }

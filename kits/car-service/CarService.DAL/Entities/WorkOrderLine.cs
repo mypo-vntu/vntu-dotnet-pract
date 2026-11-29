@@ -1,6 +1,6 @@
 namespace CarService.DAL.Entities;
 
-/// <summary>Робота в наряді. Price — ціна послуги на момент додавання.</summary>
+/// <summary>Робота в замовленні на ремонт. Price — ціна послуги на момент додавання.</summary>
 public class WorkOrderLine
 {
     public int Id { get; set; }

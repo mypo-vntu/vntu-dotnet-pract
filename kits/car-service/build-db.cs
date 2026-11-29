@@ -74,8 +74,8 @@ clients[0].User = customerUsers[0];
 clients[1].User = customerUsers[1];
 db.Clients.AddRange(clients);
 
-// Наряди: одне авто на клієнта. Активним (New/InProgress) може бути лише останній наряд авто,
-// тому на один держномер ніколи немає двох активних нарядів.
+// Замовлення на ремонт: одне авто на клієнта. Активним (New/InProgress) може бути лише останнє замовлення авто,
+// тому на один держномер ніколи немає двох активних замовлень.
 var cars = new[] { "Toyota Corolla", "Skoda Octavia", "Renault Logan", "Volkswagen Golf", "Hyundai Tucson", "Kia Ceed", "Ford Focus", "Mazda 6" };
 var letters = "АВЕІКМНОРСТХ".ToCharArray();
 string Plate() => $"{f.PickRandom(letters)}{f.PickRandom(letters)}{f.Random.Int(1000, 9999)}{f.PickRandom(letters)}{f.PickRandom(letters)}";
@@ -106,6 +106,6 @@ db.WorkOrders.AddRange(workOrders);
 
 db.SaveChanges();
 Console.WriteLine($"OK: {dbPath}");
-Console.WriteLine($"Послуг {db.Services.Count()}, клієнтів {db.Clients.Count()}, нарядів {db.WorkOrders.Count()}, робіт {db.WorkOrderLines.Count()}, користувачів {db.Users.Count()}");
+Console.WriteLine($"Послуг {db.Services.Count()}, клієнтів {db.Clients.Count()}, замовлень {db.WorkOrders.Count()}, робіт {db.WorkOrderLines.Count()}, користувачів {db.Users.Count()}");
 
 static string ScriptDir([CallerFilePath] string path = "") => Path.GetDirectoryName(path)!;
